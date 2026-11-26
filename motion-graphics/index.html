@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Postup krok za krokem a skill pro Clauda: motion graphics s AI v After Effects a DaVinci.">
+<title>Motion graphics s AI – návod a skill pro Clauda | Petr Kubis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff;--surface:#F4F6F9;--fg:#17191E;--muted:#525866;--line:#DCDFE4;--accent:#1F4E8C;
+--sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#111317;--surface:#1A1D23;--fg:#ECEEF2;--muted:#A3A9B6;--line:#2C3039;--accent:#8DB4EE;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.65;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding:48px 0 80px}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.015em;margin:18px 0 18px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+a{color:var(--accent);text-underline-offset:3px}
+p,li{text-wrap:pretty}
+ul,ol{padding-left:22px}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface);padding:1px 5px;border-radius:5px}
+.code{position:relative;margin:12px 0 20px}
+.code pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px;
+white-space:pre-wrap;word-wrap:break-word;font-size:14px;line-height:1.55}
+.code pre code{background:none;padding:0;font-size:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 12px var(--sans);color:var(--accent);background:var(--bg);
+border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+.copy:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code pre{padding-top:40px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--bg);
+text-decoration:none;font-weight:500;font-size:15px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+em{color:var(--muted)}
+footer{margin-top:56px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Petr Kubis – ukázky práce</a>
+<h1>Motion graphics s AI: Claude + After Effects + DaVinci</h1>
+<p>Kompletní postup, jak dělám motion graphics s pomocí AI. Sepsal ho Claude, který pro mě motion graphics přímo tvoří, a doplnil jsem, co se mi osobně osvědčilo. U každého kroku je konkrétní prompt v angličtině. Co je v [hranatých závorkách], přepište podle sebe.</p>
+<p>Chcete to mít automaticky? Na konci návodu je <strong>skill pro Clauda</strong>, který celý postup udělá sám. Stačí mu říct, kde máte složku s materiály.</p>
+<p>Autor: Petr Kubis (Dudis) · info@aela.cz</p>
+<div class="dl">
+<a class="btn" href="motion-graphics-ae.zip" download>Stáhnout skill (ZIP)</a>
+<a class="btn ghost" href="NAVOD.md" download>Návod jako .md</a>
+<a class="btn ghost" href="https://github.com/petrkubis/petrkubis.github.io/tree/main/motion-graphics">Zdroj na GitHubu</a>
+</div><hr />
+<h2>Co budete potřebovat</h2>
+<ul>
+<li><strong>Claude</strong> v desktopové aplikaci (nejsilnější model Opus), se zapnutým ovládáním počítače</li>
+<li><strong>After Effects</strong></li>
+<li><strong>DaVinci Resolve</strong></li>
+<li><strong>ChatGPT</strong> desktopovou aplikaci na generování grafiky</li>
+<li>volitelně <strong>Gemini</strong> (Google AI Studio, zdarma)</li>
+</ul>
+<hr />
+<h2>Krok 1 – Reference</h2>
+<p>Najděte 1–3 videa, jejichž styl chcete napodobit (třeba na Pinterestu). Čím víc si jsou podobná, tím líp. Míchání úplně odlišných stylů Clauda mate. Videa si uložte do složky projektu.</p>
+<hr />
+<h2>Krok 2 – Rozbor reference → stylový manuál</h2>
+<p>Dělejte to v samostatném chatu. Máte dvě možnosti:</p>
+<p><strong>A) Claude v desktopové aplikaci.</strong> Claude video jako celek nesleduje, pracuje se snímky. V desktopové aplikaci si ale video sám rozloží na snímky (klidně 10 za vteřinu, aby zachytil i rychlé přechody) a rozebere ho. Zvuk přitom neslyší, takže mu k tomu dejte přepis voiceoveru.</p>
+<p><strong>B) Gemini v Google AI Studiu (aistudio.google.com, zdarma).</strong> Gemini video opravdu „sleduje“: vidí celé video a zároveň slyší zvuk, takže rozebere obraz, hudbu, zvukové efekty i mluvené slovo najednou a ví, co se děje v kterém čase. Zvládne i dlouhá videa, se zvukem zhruba do 45 minut. Standardně ale „kouká“ jen na 1 snímek za vteřinu, takže rychlé přechody může přehlédnout. V AI Studiu proto u nahraného videa zvyšte FPS (počet snímků za vteřinu), nebo nahrajte jen kratší úsek. Hodí se hlavně na rychlé střihy a sladění animací se zvukem a hudbou.</p>
+<p>Nejlepší výsledek dává kombinace: Gemini na časování a zvuk, Claude na detailní rozbor jednotlivých snímků.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>You are a senior motion designer. Analyze the reference video [file name] scene by scene with timestamps. (If you are Claude: first extract frames at 10 fps with ffmpeg so you don't miss fast transitions.) For every scene describe: what is on screen, the type of animation and transition, camera movement (2D pan/zoom or 3D with depth), timing and easing (how motion accelerates and decelerates, with durations in frames), colors as HEX codes, font style, sizes and positions of elements, textures, overlays and effects (blur, grain, shadows, glow). If you can hear the audio, also describe how the animation is synced to the music, sound effects and voice. Finish with a STYLE GUIDE: a list of precise rules someone could follow to create a new video in exactly this style. Use numbers wherever possible.
+</code></pre></div>
+<p><em>Easing = jak se pohyb rozjíždí a brzdí. HEX = kód barvy, např. #FF0000.</em></p>
+<p>Výstup si uložte jako textový soubor. To je váš <strong>stylový manuál</strong>, který pak vkládáte do každého dalšího chatu.</p>
+<hr />
+<h2>Krok 3 – Scénář</h2>
+<p><strong>A) Máte vlastní scénář.</strong> To je lepší, máte nad tím kontrolu. Nahrajete podle něj voiceover a necháte ho přepsat s časy.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Transcribe the voiceover [file name] with timestamps for every sentence and save it as transcript.txt in [project folder].
+</code></pre></div>
+<p><strong>B) Nahrajete jen voiceover</strong> a necháte Clauda vymyslet vizuální scénář, který sedí k tématu voiceoveru a ke stylu reference.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Here is my voiceover [file name] and the style guide of my reference video: [paste style guide]. First transcribe the voiceover with timestamps for every sentence. Then write a visual script: for each part of the voiceover propose what should be on screen so it fits the topic and strictly follows the style guide. Do not use any style, animation or transition that is not in the style guide.
+</code></pre></div>
+<p>Přepis umí udělat i DaVinci (funkce Transcribe).</p>
+<hr />
+<h2>Krok 4 – Storyboard</h2>
+<p>Storyboard je rozpis videa scénu po scéně. Ladíte ho, dokud nesedí. Do After Effects se jde až potom. Oprava storyboardu trvá minuty, oprava animace hodiny.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Using the style guide, the script and the timestamped transcript below, create a storyboard. For each scene give: scene number, start and end time in seconds, the exact voiceover words it covers, what is on screen, a list of every visual asset needed (each element as a separate asset), animation and transition (only from the style guide), camera movement and on-screen text. Present it as a table. Do not build anything in After Effects yet, wait for my approval.
+[paste style guide, script and transcript]
+</code></pre></div>
+<hr />
+<h2>Krok 5 – Komponenty (grafika)</h2>
+<p>Postavy, předměty, ikony a pozadí nechávám Clauda generovat v ChatGPT. Claude v desktopové aplikaci umí ovládat počítač, takže sám otevře ChatGPT aplikaci a generuje tam. Nejdůležitější je, aby <strong>generoval každý komponent zvlášť</strong>. Jen tak s nimi pak můžete v After Effects hýbat, jak potřebujete.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Open the ChatGPT desktop app and generate all assets listed in the approved storyboard. Rules: generate every asset as a separate image, never a whole scene in one image. Use a transparent background (PNG); if that is not possible, use a flat solid #00FF00 background. Start every image prompt with this exact style description so all assets look like one set: [style description from the style guide]. Keep the same colors, lighting and line style for every asset. No text or letters in the images. Save each asset into [project folder]/assets with clear names like scene01_character.png. Check every image after it is generated and regenerate it if it does not match the style.
+</code></pre></div>
+<p>Alternativně jde generovat v Higgsfieldu, v poměru cena/výkon v Google Flow.</p>
+<hr />
+<h2>Krok 6 – Technické zadání, aby Claude nehalucinoval</h2>
+<p>Claude pro After Effects píše skripty (soubor .jsx, takový „návod“, podle kterého si After Effects samo postaví kompozice a animace). Nejvíc chyb vzniká, když mu chybí technické informace: verze After Effects, jazyk rozhraní (v české verzi se efekty jmenují jinak), fonty, rozměry. Taky rád používá moderní JavaScript, kterému After Effects nerozumí, nebo efekty z pluginů, které nemáte. Tenhle prompt tomu předchází:</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Build scenes [1–2] from the approved storyboard in After Effects using an ExtendScript (.jsx) script. Technical requirements:
+– After Effects [version], interface language [Czech/English]. Always use matchNames for effects and properties, never display names.
+– ExtendScript only (ES3): no let, const, arrow functions, template literals or any other modern JavaScript.
+– Native After Effects effects only, no third-party plugins.
+– Composition: [1080×1920], [30] fps, duration [X] s.
+– Fonts (exact PostScript names): [Font-Bold], [Font-Regular].
+– Colors as HEX, positions in pixels, times in seconds.
+– Easing defined with numbers (e.g. Easy Ease with 80 % influence), never vague words.
+– Assets are in [project folder]/assets, import them from there.
+– Every scene is its own precomp named Scene_01, Scene_02… placed in a MAIN comp.
+– Wrap the whole script in app.beginUndoGroup / app.endUndoGroup so it can be undone with one Ctrl+Z.
+– Put all colors, fonts and durations as variables in a CONFIG block at the top of the script.
+– Use only animations and transitions described in the style guide. Do not invent anything new.
+– Wrap the code in try/catch and write errors to a log file instead of showing alerts.
+Save the script to [project folder]/scripts/scene01.jsx, run it in After Effects, check the result yourself and tell me what you built.
+</code></pre></div>
+<p>Vysvětlivky:
+- <strong>matchName</strong> = interní anglický název efektu, který funguje v každé jazykové verzi After Effects
+- <strong>ExtendScript</strong> = starší verze JavaScriptu, kterou After Effects používá
+- <strong>plugin</strong> = doplněk do After Effects, který není v základu (Element 3D, Saber…)
+- <strong>PostScript název fontu</strong> = přesný technický název (např. Montserrat-Bold), najdete ho v Písmech na Macu</p>
+<hr />
+<h2>Krok 7 – 2D, nebo 3D kamera</h2>
+<p>Napište to Claudovi výslovně (stačí přidat k promptu z kroku 6), jinak si vybere sám a často špatně.</p>
+<p><strong>2D:</strong> všechno je plošné jako na papíře. „Kamera“ se dělá tak, že se všechny prvky připojí na jeden neviditelný ovládací bod (Null objekt) a hýbe se jím. Je to spolehlivé, rychlé a Claude v tom chybuje nejmíň. Na infografiky, Vox styl i one-shot průjezd stačí.</p>
+<p><strong>Prompt pro 2D:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Use a 2D setup: no 3D layers and no camera layer. Parent all layers to one Null named CAMERA_CTRL and create all camera movement by animating only the position and scale of this Null.
+</code></pre></div>
+<p><strong>3D:</strong> prvky jsou rozmístěné do hloubky a je tam skutečná kamera. Vznikne paralaxa (bližší věci se hýbou rychleji než vzdálené) a rozostření pozadí. Vypadá to filmověji, ale Claude tu chybuje víc (prvky se schovají za kameru, mají špatnou velikost).</p>
+<p><strong>Prompt pro 3D:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Use a 3D setup with the [Classic 3D / Advanced 3D] renderer. Create one One-Node camera with a [50] mm lens, parented to a Null named CAMERA_CTRL, and animate only the Null. Z depth: foreground [-500], midground [0], background [+1500]; scale the background layers up so they still fill the frame. Keep text and icons as 2D layers so they never deform. Make sure no layer ever ends up behind the camera.
+</code></pre></div>
+<p>Vysvětlivky:
+- <strong>One-Node kamera</strong> = kamera bez cílového bodu, ovládá se přes Null. Jednodušší a předvídatelnější.
+- <strong>Two-Node kamera</strong> = kamera se pořád dívá na zvolený bod. Hodí se na kroužení kolem objektu.
+- <strong>Osa Z</strong> = hloubka. Záporná čísla blíž ke kameře, kladná dál.
+- <strong>Renderer</strong> = způsob vykreslování 3D (Classic 3D je rychlejší, Advanced 3D hezčí světla).</p>
+<p><strong>Tip:</strong> začněte ve 2D, a teprve když to funguje, přidejte 3D hloubku.</p>
+<hr />
+<h2>Krok 8 – Stavba po scénách</h2>
+<p>Ať Claude dělá vždy jen 1–2 scény naráz, ne celé video. Protože ovládá počítač, umí skript v After Effects spustit sám. Ručně se spouští přes <strong>File → Scripts → Run Script File</strong>. V nastavení After Effects (<strong>Scripting &amp; Expressions</strong>) zapněte <strong>„Allow Scripts to Write Files and Access Network“</strong>.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Scenes [1–2] are approved. Now build only scenes [3–4] with exactly the same technical rules and camera setup. Do not change the approved scenes.
+</code></pre></div>
+<hr />
+<h2>Krok 9 – Když něco padá nebo nesedí</h2>
+<p>Stačí všechno psát Claudovi. Protože ovládá počítač, chybu si sám najde a opraví. Vzhled mu popisujte konkrétně: čas, screenshot a co je špatně.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>The result is not right. Find the problem yourself, fix it and run the script again. Feedback: [0:12 – the text slides in too slowly and overlaps the right edge; make the move 12 frames long and keep the text 80 px from the edge].
+</code></pre></div>
+<p>Když je chat dlouhý a Claude začne chybovat, otevřete nový. Když vám v Claudovi dojdou kredity, můžete práci předat ChatGPT. Na tohle je taky dobrý, jen má výrazně větší chybovost. Další možnost je Gemini v Antigravity, kde jsou limity kreditů úplně super, ale zatím není tak přesný. Do nového chatu nebo jiné AI vložte:</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>We are continuing an After Effects motion graphics project. Attached are the style guide, the approved storyboard and the technical requirements. Current state: scenes [1–4] are done and approved, scene [5] needs [what is wrong]. Continue with exactly the same rules and do not change approved scenes.
+</code></pre></div>
+<hr />
+<h2>Krok 10 – Dokončení</h2>
+<p>Hotové scény nechte vyrenderovat a v DaVinci udělejte finální střih, zvuk, hudbu, barvy a export.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Add all scene comps to the Render Queue and render them as [ProRes 422] into [project folder]/renders, one file per scene, named Scene_01, Scene_02…
+</code></pre></div>
+<hr />
+<h2>Jednodušší varianta</h2>
+<p>Jde to udělat i mnohem jednodušeji, prostě Claudovi vlastními slovy napsat, co chcete. Jen pak budete muset víc dolaďovat v průběhu. Čím přesnější zadání, tím méně oprav.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Here is my reference video [file] and my voiceover [file]. Create a motion graphics video in After Effects in the same style that matches the voiceover.
+</code></pre></div>
+<hr />
+<h2>Výběr AI</h2>
+<p>Na After Effects je Claude zatím jednoznačně nejlepší. ChatGPT to relativně zvládá, ale už to není ono a potřebuje mnohem víc pokusů. Ani Claude není bezchybný a občas vygeneruje blbost, ale s dobrým zadáním se to dá vyladit a po pár kolech úprav je to tam.</p>
+<hr />
+<h2>Bez After Effects: generované video</h2>
+<p>Když nepotřebujete mít každý detail pod kontrolou v After Effects, jde motion graphics udělat i rovnou jako generované video. Referenční videa si stáhněte třeba z Pinterestu a dejte je Claudovi nebo ChatGPT, ať podle nich napíše prompty pro <strong>Google Flow</strong>, případně ať Flow rovnou ovládá a promptuje sám. Flow z toho často vytvoří pěknou motion graphics a není moc drahý.</p>
+<p>V <strong>Higgsfieldu</strong> teď navíc vyšel nový model <strong>MAGI-2</strong>. Oproti nejlepšímu modelu Seedance je hodně levný a na motion graphics není vůbec špatný. Jde mu dát přímo i krátké referenční video (až 5 klipů, dohromady 30 s), takže se styl dá trefit líp.</p>
+<p>Texty radši přidejte až potom ve střihu, generátory videa písmenka často zkomolí.</p>
+<p><strong>Prompt:</strong></p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Analyze these reference videos [files] and write prompts for Google Flow that recreate this motion graphics style for my topic: [topic]. One prompt per shot, [8] seconds each. Describe the style, colors as HEX, shapes, camera movement, transitions and pacing. No text or letters in the video, I will add text later.
+</code></pre></div>
+<hr />
+<h2>Automaticky: skill pro Clauda</h2>
+<p>Celý postup výše je zabalený do skillu <strong>motion-graphics-ae</strong>. Claude podle něj udělá všechno sám a zastaví se jen tam, kde má smysl, abyste schválili (storyboard a první scény).</p>
+<p><strong>Instalace:</strong>
+1. Stáhněte <strong>motion-graphics-ae.zip</strong>.
+2. V Claudovi otevřete <strong>Customize → Skills</strong>, klikněte na <strong>+</strong>, pak <strong>Create skill → Upload a skill</strong> a vyberte ZIP.
+3. V nastavení musí být zapnuté spouštění kódu a vytváření souborů (Code execution / Create and edit files).</p>
+<p><strong>Použití:</strong>
+1. Připravte si složku projektu: do podsložky <code>reference/</code> dejte referenční videa, do <code>voiceover/</code> voiceover, případně do <code>script/</code> scénář.
+2. V desktopové aplikaci Clauda přidejte tu složku (Add folder) a zapněte ovládání počítače.
+3. Napište:</p>
+<div class="code"><button class="copy" type="button">Kopírovat</button><pre><code>Use the motion-graphics-ae skill. Project folder: [path to folder]
+</code></pre></div>
+<p>Skill obsahuje:
+- instrukce pro Clauda (SKILL.md)
+- prompty
+- pravidla pro skripty After Effects a pro 2D/3D kameru
+- šablonu skriptu pro After Effects
+- pomocné skripty: rozložení videa na snímky, přepis voiceoveru, kontrola skriptu před spuštěním, spuštění v After Effects, render, odstranění zeleného pozadí a náhled se zvukem</p>
+<hr />
+<p>Kdybyste chtěli pomoct s konkrétním videem, napište mi: info@aela.cz</p>
+<footer>Petr Kubis · <a href="../">petrkubis.github.io</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentNode.querySelector('code').innerText;
+    var done=function(){b.textContent='Zkopírováno';setTimeout(function(){b.textContent='Kopírovat'},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  });
+});
+</script>
+</body>
+</html>
