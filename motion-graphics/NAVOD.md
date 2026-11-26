@@ -2,7 +2,7 @@
 
 Kompletní postup, jak dělám motion graphics s pomocí AI. Sepsal ho Claude, který pro mě motion graphics přímo tvoří, a doplnil jsem, co se mi osobně osvědčilo. U každého kroku je konkrétní prompt v angličtině. Co je v [hranatých závorkách], přepište podle sebe.
 
-Chcete to mít automaticky? Na konci návodu je **skill pro Clauda**, který celý postup udělá sám. Stačí mu říct, kde máte složku s materiály.
+Chcete to mít automaticky? Na konci návodu je **skill pro Clauda**, který celý postup udělá sám. Stačí mu říct, kde máte složku s materiály. Jak ho nainstalovat, najdete v sekci [Jak nainstalovat skill do Clauda](#instalace).
 
 Autor: Petr Kubis (Dudis) · info@aela.cz
 
@@ -221,23 +221,38 @@ Analyze these reference videos [files] and write prompts for Google Flow that re
 
 ---
 
+<a id="instalace"></a>
+
 ## Automaticky: skill pro Clauda
 
 Celý postup výše je zabalený do skillu **motion-graphics-ae**. Claude podle něj udělá všechno sám a zastaví se jen tam, kde má smysl, abyste schválili (storyboard a první scény).
 
-**Instalace:**
-1. Stáhněte **motion-graphics-ae.zip**.
-2. V Claudovi otevřete **Customize → Skills**, klikněte na **+**, pak **Create skill → Upload a skill** a vyberte ZIP.
-3. V nastavení musí být zapnuté spouštění kódu a vytváření souborů (Code execution / Create and edit files).
+### Jak nainstalovat skill do Clauda
 
-**Použití:**
-1. Připravte si složku projektu: do podsložky `reference/` dejte referenční videa, do `voiceover/` voiceover, případně do `script/` scénář.
-2. V desktopové aplikaci Clauda přidejte tu složku (Add folder) a zapněte ovládání počítače.
+1. **Stáhněte** [motion-graphics-ae.zip](motion-graphics-ae.zip). ZIP nerozbalujte, nahrává se celý.
+2. **Zapněte spouštění kódu:** v Claudovi otevřete **Settings → Capabilities** a zapněte **Code execution and file creation** (v novějším rozhraní **Create and edit files**). Bez toho skilly nefungují.
+3. **Nahrajte skill:** v levém panelu klikněte na **Customize → Skills**, pak na **+**, dál **+ Create skill → Upload a skill** a vyberte stažený ZIP.
+4. **Zkontrolujte**, že se skill **motion-graphics-ae** objevil v seznamu a je zapnutý.
+5. **Nainstalujte desktopovou aplikaci Claude** (claude.ai/download), pokud ji ještě nemáte. Jen v ní Claude pracuje se složkami ve vašem počítači a umí ovládat After Effects a ChatGPT.
+
+Skill se nahrává jednou a pak je k dispozici ve všech chatech.
+
+### Jak skill spustit
+
+1. **Připravte složku projektu**, třeba na ploše:
+   - `reference/` – referenční videa (1–3)
+   - `voiceover/` – nahraný voiceover
+   - `script/` – scénář (volitelné)
+2. V desktopové aplikaci Clauda otevřete nový chat a přes **+ → Add folder** přidejte tu složku.
 3. Napište:
 
 ```
 Use the motion-graphics-ae skill. Project folder: [path to folder]
 ```
+
+4. Když se Claude zeptá na přístup k After Effects, ChatGPT nebo ovládání počítače, povolte ho. Bez toho nemůže skripty sám spouštět ani generovat grafiku.
+5. Claude udělá rozbor reference, scénář a storyboard a **zastaví se, abyste storyboard schválili**. Pak připraví grafiku, postaví první scény v After Effects a **znovu se zastaví** kvůli schválení vzhledu. Zbytek dodělá a vyrenderuje sám.
+6. Finální střih, hudbu a barvy uděláte v DaVinci, nebo o to Clauda taky požádejte.
 
 Skill obsahuje:
 - instrukce pro Clauda (SKILL.md)

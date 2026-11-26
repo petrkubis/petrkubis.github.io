@@ -8,9 +8,13 @@ Online verze: https://petrkubis.github.io/motion-graphics/
 
 ## Instalace skillu
 
-1. Stáhněte `motion-graphics-ae.zip`.
-2. V Claudovi: **Customize → Skills → + → Create skill → Upload a skill** a vyberte ZIP.
-3. Musí být zapnuté spouštění kódu a vytváření souborů.
+1. Stáhněte `motion-graphics-ae.zip` (nerozbalovat).
+2. V Claudovi: **Settings → Capabilities** → zapněte **Code execution and file creation** (Create and edit files).
+3. **Customize → Skills → + → Create skill → Upload a skill** a vyberte ZIP.
+4. Zkontrolujte, že je skill **motion-graphics-ae** v seznamu zapnutý.
+5. Nainstalujte desktopovou aplikaci Claude (claude.ai/download), jen v ní pracuje se složkami v počítači a ovládá After Effects a ChatGPT.
+
+Podrobně v [návodu](NAVOD.md#instalace).
 
 ## Použití
 
